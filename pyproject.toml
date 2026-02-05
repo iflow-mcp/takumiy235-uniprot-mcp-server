@@ -1,5 +1,5 @@
 [project]
-name = "uniprot-mcp-server"
+name = "iflow-mcp_takumiy235-uniprot-mcp-server"
 version = "0.1.0"
 description = "MCP server for UniProt protein data access"
 authors = [{name = "UniProt MCP Server Contributors"}]
@@ -10,6 +10,12 @@ dependencies = [
     "mcp",
     "httpx",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uniprot_mcp_server"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src"]
 
 [project.optional-dependencies]
 dev = [
@@ -28,7 +34,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project.scripts]
-uniprot-mcp-server = "uniprot_mcp_server:main"
+iflow-mcp_takumiy235-uniprot-mcp-server = "uniprot_mcp_server:main"
 
 [tool.black]
 line-length = 88
